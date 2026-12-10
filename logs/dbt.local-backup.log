@@ -1,0 +1,61 @@
+[0m15:54:33.219027 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79ff36a3c500>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79ff34c66de0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79ff34c66a80>]}
+
+
+============================== 15:54:33.225095 | 043bd317-bc5d-4dc9-8e58-ee787f279ca0 ==============================
+[0m15:54:33.225095 [info ] [MainThread]: Running with dbt=1.11.17
+[0m15:54:33.226416 [debug] [MainThread]: running dbt with arguments {'log_format': 'default', 'no_print': 'None', 'write_json': 'True', 'static_parser': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt init', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'target_path': 'None', 'cache_selected_only': 'False', 'use_colors': 'True', 'indirect_selection': 'eager', 'empty': 'None', 'warn_error': 'None', 'introspect': 'True', 'debug': 'False', 'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_cache_events': 'False', 'version_check': 'True', 'profiles_dir': '/root/.dbt', 'printer_width': '80', 'fail_fast': 'False', 'log_path': 'logs'}
+[0m15:54:33.234778 [info ] [MainThread]: Creating dbt configuration folder at /root/.dbt
+[0m15:54:55.756831 [debug] [MainThread]: Starter project path: /usr/local/lib/python3.12/site-packages/dbt/include/starter_project
+[0m15:54:56.335766 [info ] [MainThread]: 
+Your new dbt project "dbt_day1" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m15:54:56.344511 [info ] [MainThread]: Setting up your profile.
+[0m15:57:33.800372 [error] [MainThread]: Encountered an error:
+
+[0m15:57:33.804610 [error] [MainThread]: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 187, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 133, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/main.py", line 488, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/init.py", line 349, in run
+    self.setup_profile(profile_name)
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/init.py", line 263, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/init.py", line 180, in create_profile_from_target
+    self.create_profile_from_profile_template(profile_template, profile_name)
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/init.py", line 164, in create_profile_from_profile_template
+    target = self.generate_target_from_input(prompts, initial_target)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/init.py", line 130, in generate_target_from_input
+    target[key] = click.prompt(
+                  ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/click/termui.py", line 262, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/click/termui.py", line 245, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m15:57:33.808910 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": false, "command_wall_clock_time": 180.642, "process_in_blocks": "2", "process_kernel_time": 0.182998, "process_mem_max_rss": "107644", "process_out_blocks": "2072", "process_user_time": 1.093926}
+[0m15:57:33.812199 [debug] [MainThread]: Command `dbt init` failed at 15:57:33.811971 after 180.65 seconds
+[0m15:57:33.816089 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79ff3434f620>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79ff33f83830>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79ff33d99820>]}
+[0m15:57:33.818543 [debug] [MainThread]: Flushing usage events
+[0m15:57:34.722549 [debug] [MainThread]: An error was encountered while trying to flush usage events
